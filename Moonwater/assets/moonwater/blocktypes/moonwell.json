@@ -17,7 +17,7 @@
   "variantgroups": [
     { code: "contents", states: ["empty", "filled"] }
   ],
-  "creativeinventory": { "general": ["moonwell-empty"], "decorative": ["moonwell-empty"] },
+  creativeinventory: { "general": ["moonwell-empty"], "decorative": ["moonwell-empty"], "moonwater": ["moonwell-empty"] },
   "shapeByType": {
     "moonwell-filled": { base: "moonwater:shapes/block/moonwell-liquid" },
     "*": { base: "moonwater:shapes/block/moonwell" }

@@ -112,6 +112,11 @@ public class QuartzBowlRecipe :
         ItemSlot inputSlot2 = inputSlots[1];
         if (this.ShouldBeInLiquidSlot(itemStack1))
         {
+            inputSlot1.Itemstack = itemStack2;
+            inputSlot2.Itemstack = itemStack1;
+        }
+        else if (this.ShouldBeInLiquidSlot(itemStack2))
+        {
             inputSlot1.Itemstack = itemStack1;
             inputSlot2.Itemstack = itemStack2;
         }
@@ -135,7 +140,6 @@ public class QuartzBowlRecipe :
         for (int index = 0; index < this.Ingredients.Length; ++index)
             this.Ingredients[index].ToBytes(writer);
         this.Output.ToBytes(writer);
-        /*writer.Write(this.SealHours);*/
     }
 
     public override void FromBytes(BinaryReader reader, IWorldAccessor resolver)
@@ -195,7 +199,7 @@ public class QuartzBowlRecipe :
 
     protected virtual bool ShouldBeInLiquidSlot(ItemStack? stack)
     {
-        return stack != null && stack.ItemAttributes["waterTightContainerProps"].AsBool();
+        return stack != null && stack.ItemAttributes["waterTightContainerProps"].Exists;
     }
 
     protected virtual List<(ItemSlot slot, QuartzBowlRecipeIngredient ingredient)> PairInput(

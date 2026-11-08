@@ -20,7 +20,7 @@
 	"textures": {
 		"marble-white3": "game:block/stone/quartz/full/ornate-u",
 		"whitemarble1": "game:block/stone/quartz/full/ornate-side",
-		"whitemarble": "game:block/stone/quartz/plain1",
+		"whitemarble": "game:block/stone/quartz/full/plain1",
 		"quartz": "game:block/glass/quartz",
 		"clearquartz": "game:item/resource/ungraded/clearquartz",
 		"silver": "game:block/metal/armor-generic/silver"

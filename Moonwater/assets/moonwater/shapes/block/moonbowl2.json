@@ -14,8 +14,8 @@
 		"bonesrotten": [16, 16]
 	},
 	"textures": {
-		"quartz": "game:block/stone/quartz/full/plain1",
-		"bonesrotten": "game:block/creature/bonesrotten"
+		"quartz": { "base": "game:block/stone/quartz/full/plain1" },
+		"bonesrotten": { "base": "game:block/creature/bonesrotten" }
 	},
 	"elements": [
 		{

@@ -12,11 +12,11 @@ namespace Moonwater.blockentity;
 
 public class BEQuartzBowl : BlockEntityLiquidContainer
 {
-    protected GuiDialogQuartzBowl invDialog;//Need to make custom GUI for this
+    protected GuiDialogQuartzBowl invDialog;//TODO: Make custom GUI for this
     private long moonPhaseListenerId;
     private MeshData currentMesh;
     private BlockQuartzBowl ownBlock;
-    public bool Sealed;//Probably don't need to seal
+    public bool Sealed;//TODO: Remove anything seal related
     public double SealedSinceTotalHours;
     public QuartzBowlRecipe CurrentRecipe;
     public int CurrentOutSize;
@@ -26,27 +26,12 @@ public class BEQuartzBowl : BlockEntityLiquidContainer
     
     private int checkedMoonLoS = 0;
     private bool MoonLoS = false;
-    //private MoonwaterModSystem modSystem;
+    private int checkedIsolation = 0;
+    private bool isolation = false;
 
     public virtual int CapacityLitres { get; set; } = 1;
 
     public override string InventoryClassName => "quartzbowl";
-
-    /*[Obsolete("Use player aware 'GetCanSeal' instead")]
-    public bool CanSeal
-    {
-        get
-        {
-            this.FindMatchingRecipe();
-            return this.CurrentRecipe != null && this.CurrentRecipe.SealHours > 0.0;
-        }
-    }
-
-    public bool GetCanSeal(IPlayer byPlayer)
-    {
-        this.FindMatchingRecipe(byPlayer);
-        return this.CurrentRecipe != null && this.CurrentRecipe.SealHours > 0.0;
-    }*/
 
     public BEQuartzBowl()
     {
@@ -138,38 +123,31 @@ public class BEQuartzBowl : BlockEntityLiquidContainer
             this.inventory[1]
         };
         this.CurrentRecipe = (QuartzBowlRecipe) null;
-        //if (this.modSystem is null) this.modSystem = (MoonwaterModSystem) this.Api.ModLoader.GetModSystem<MoonwaterModSystem>();
         foreach (QuartzBowlRecipe quartzBowlRecipe in Api.GetQuartzBowlRecipes())
         {
             int outputStackSize;
             if (byPlayer == null ? quartzBowlRecipe.Matches(inputSlots, out outputStackSize) : quartzBowlRecipe.Matches(byPlayer, inputSlots, out outputStackSize))
             {
-                Api.Logger.Event("a");
                 this.ignoreChange = true;
                 if (quartzBowlRecipe.SealHours > 0.0)
                 {
-                    Api.Logger.Event("b");
                     this.CurrentRecipe = quartzBowlRecipe;
                     this.CurrentOutSize = outputStackSize;
                 }
                 else
                 {
-                    Api.Logger.Event("c");
                     ICoreAPI api = this.Api;
                     if ((api != null ? (api.Side == EnumAppSide.Server ? 1 : 0) : 0) != 0)
                     {
-                        Api.Logger.Event("d");
                         quartzBowlRecipe.TryCraftNow(this.Api, 0.0, inputSlots);
                         this.MarkDirty(true);
                         this.Api.World.BlockAccessor.MarkBlockEntityDirty(this.Pos);
                     }
                 }
-                Api.Logger.Event("e");
                 this.invDialog?.UpdateContents();
                 ICoreAPI api1 = this.Api;
                 if ((api1 != null ? (api1.Side == EnumAppSide.Client ? 1 : 0) : 0) != 0)
                 {
-                    Api.Logger.Event("f");
                     this.currentMesh = (MeshData) null;
                     this.MarkDirty(true);
                 }
@@ -189,7 +167,6 @@ public class BEQuartzBowl : BlockEntityLiquidContainer
             this.FindMatchingRecipe();
         if (this.CurrentRecipe != null)
         {
-            //Api.Logger.Event("Recipe found!");
             if (!this.CurrentRecipe.TryCraftNow(this.Api, this.Api.World.Calendar.TotalHours - this.SealedSinceTotalHours, new ItemSlot[2]
                 {
                     this.inventory[0],
@@ -203,7 +180,6 @@ public class BEQuartzBowl : BlockEntityLiquidContainer
         }
         else
         {
-            //Api.Logger.Event("No recipe found for quartz bowl");
             if (!this.Sealed)
                 return;
             this.Sealed = false;
@@ -211,24 +187,37 @@ public class BEQuartzBowl : BlockEntityLiquidContainer
         }
     }
     
-    protected bool CraftingRequirements(bool ignoreMoonLoS = false)
+    protected bool CraftingRequirements(bool ignoreMoonLoS = false, bool ignoreIsolation = false)
     {
         if (!ignoreMoonLoS) checkedMoonLoS--;
-        if (!IsIsolated() || !IsFullMoon() || !IsNightTime() || !MoonIsUp() || !MinimumHeight())
+        if (!IsFullMoon() || !IsNightTime() || !MoonIsUp() || !MinimumHeight())
         {
             return false;
         }
         if (!ignoreMoonLoS)
         {
-            //Api.Logger.Event("checkedMoonLoS: " + checkedMoonLoS);
             if (checkedMoonLoS > 0)
             {
-                if(MoonLoS) return true;
-                else return false;
+                checkedMoonLoS--;
+                if(!MoonLoS) return false;
             }
             checkedMoonLoS = 10;//Only check MoonLoS every 30 seconds to minimize lag
             MoonLoS = MoonLineOfSight();
-            return MoonLoS;
+            if (!MoonLoS) return false;
+        }
+        if (!ignoreIsolation)
+        {
+            if (checkedIsolation > 0)
+            {
+                checkedIsolation--;
+                if(!isolation) return false;
+            }
+            else
+            {
+                checkedIsolation = 10;
+                isolation = IsIsolated();
+                if (!isolation) return false;
+            }
         }
         return true;
     }
@@ -252,7 +241,6 @@ public class BEQuartzBowl : BlockEntityLiquidContainer
             });
         if (count <= 1)
         {
-            //Api.Logger.Event("Bowl is isolated");
             return true;
         }
         return false;
@@ -265,7 +253,6 @@ public class BEQuartzBowl : BlockEntityLiquidContainer
         {
             return false;
         }
-        //Api.Logger.Event("Sun is below horizon");
         return true;
     }
 
@@ -273,10 +260,8 @@ public class BEQuartzBowl : BlockEntityLiquidContainer
     {
         if (Api.World.Calendar.GetMoonPosition(Pos.ToVec3d(), Api.World.Calendar.ElapsedDays).Y >= 0.05)//0.05 is chosen arbitrarily
         {
-            //Api.Logger.Error("Moon is below horizon, y = " + Api.World.Calendar.GetMoonPosition(Pos.ToVec3d(), Api.World.Calendar.ElapsedDays).Y);
-            return false; //0.05 is chosen arbitrarily
+            return false; 
         }
-        //Api.Logger.Event("Moon is above horizon");
         return true;
     }
 
@@ -286,7 +271,6 @@ public class BEQuartzBowl : BlockEntityLiquidContainer
         {
             return false;
         }
-        //Api.Logger.Event("Full Moon");
         return true;
     }
 
@@ -294,40 +278,30 @@ public class BEQuartzBowl : BlockEntityLiquidContainer
     {
         float minHeightMult = 0.8f;
         if (this.Pos.Y < Math.Floor(Api.World.BlockAccessor.MapSizeY * minHeightMult)) return false;
-        //Api.Logger.Event("Bowl is High enough");
         return true;
     }
 
     protected bool MoonLineOfSight()
     {
-        //Api.Logger.Event("Checking Moon Line of Sight");
         Vec3d moonVec = Api.World.Calendar.GetMoonPosition(Pos.ToVec3d(), Api.World.Calendar.ElapsedDays).ToVec3d().Normalize();
         moonVec *= -128;//Correcting for the moon being oriented strangely
-        //Api.Logger.Event("Moon vector: " + moonVec);
         Vec3d origin = Pos.ToVec3d().Add(0.5, 1, 0.5);
         
         Ray ray = Ray.FromPositions(origin, origin + moonVec);
         BlockSelection? blockSel = null;
         EntitySelection? entitySel = null;
-        //Api.Logger.Event("Beginning ray trace");
         Api.World.RayTraceForSelection(ray, ref blockSel, ref entitySel, (pos, block) =>
         {
-            //if (blockSel != null) Api.Logger.Event("Block selection found: " + blockSel.Block.Code);
-            //Api.Logger.Event("Checking if block is obstructing LoS to moon: " + block.BlockId);
             if (block.AllSidesOpaque || block.LightAbsorption >= 16)
             {
-                //Api.Logger.Event("Obstruction found!");
-                return true;//return true to say this block is obstructing LoS to the moon
+                return true;
             }
-            //Api.Logger.Event("No obstruction found!");
             return false;
         });
         if (blockSel == null)
         {
-            //Api.Logger.Event("Block obstructing LoS to moon!");
             return true;
         }
-        //Api.Logger.Event("No Obstruction found!");
         return false;
     }
 
@@ -348,15 +322,6 @@ public class BEQuartzBowl : BlockEntityLiquidContainer
         this.invDialog?.TryClose();
         this.invDialog = (GuiDialogQuartzBowl) null;
     }
-
-    /*public void SealBarrel()
-    {
-        if (this.Sealed)
-            return;
-        this.Sealed = true;
-        this.SealedSinceTotalHours = this.Api.World.Calendar.TotalHours;
-        this.MarkDirty(true);
-    }*/
 
     public void OnPlayerRightClick(IPlayer byPlayer)
     {
@@ -425,8 +390,6 @@ public class BEQuartzBowl : BlockEntityLiquidContainer
                 return;
             if (!new BlockEntity.CachedAccessPerms(this.Api.World, this.Pos, player).IsInteractingPlayerAllowedTo(EnumBlockAccessFlags.Use, true, "quartzbowl"))
                 ((ICoreServerAPI) this.Api).Network.SendBlockEntityPacket((IServerPlayer) player, this.Pos, 1338);
-            //else
-                //this.SealBarrel();
         }
     }
 
