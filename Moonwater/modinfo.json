@@ -6,8 +6,11 @@
     "authors": [
         "Comrade_Toothpik"
     ],
+    "contributors": [
+        "Stein"
+    ],
     "description": "Adds Moonwater, a mysterious substance that can only be made under very specific conditions, and has alchemical applications.",
-    "version": "0.2.0",
+    "version": "1.0.0",
     "dependencies": {
         "game": "1.22.0"
     }
