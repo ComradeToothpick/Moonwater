@@ -1,0 +1,11 @@
+{
+  "code": "quartzslab",
+  ingredientPattern: "QS",
+  ingredients: {
+    "Q": { type: "block", code: "game:quartz-plain" },
+    "S": { type: "item", tags: ["tool-saw"], isTool: true }
+  },
+  width: 2,
+  height: 1,
+  output: { type: "block", code: "game:quartzslab-down-free", quantity: 2  }
+}

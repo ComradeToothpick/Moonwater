@@ -3,9 +3,9 @@
   ingredients: {
     "H": { type: "item", tags: ["tool-hammer"], isTool: true, toolDurabilityCost: 10 },
     "C": { type: "item", tags: ["tool-chisel"], isTool: true, toolDurabilityCost: 20 },
-    "S": { type: "block", code: "game:quartzslab" },
-    "P": { type: "block", code: "game:quartzpillar" },
-    "R": { type: "block", code: "game:quartz" }
+    "S": { type: "block", code: "game:quartzslab-*" },
+    "P": { type: "block", code: "game:quartzpillar-*" },
+    "R": { type: "block", code: "game:quartz-plain" }
   },
   name: "moonwell",
   width: 3,

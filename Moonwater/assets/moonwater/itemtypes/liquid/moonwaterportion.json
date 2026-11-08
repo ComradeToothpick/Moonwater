@@ -9,7 +9,6 @@
     waterTightContainerProps: {
       containable: true,
       itemsPerLitre: 100,
-      texture: { base: "game:block/liquid/limewater" },
       allowSpill: true,
       whenSpilled: {
         action: "DropContents",

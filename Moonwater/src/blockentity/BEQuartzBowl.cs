@@ -144,11 +144,11 @@ public class BEQuartzBowl : BlockEntityLiquidContainer
             int outputStackSize;
             if (byPlayer == null ? quartzBowlRecipe.Matches(inputSlots, out outputStackSize) : quartzBowlRecipe.Matches(byPlayer, inputSlots, out outputStackSize))
             {
-                //Api.Logger.Event("a");
+                Api.Logger.Event("a");
                 this.ignoreChange = true;
                 if (quartzBowlRecipe.SealHours > 0.0)
                 {
-                    //Api.Logger.Event("b");
+                    Api.Logger.Event("b");
                     this.CurrentRecipe = quartzBowlRecipe;
                     this.CurrentOutSize = outputStackSize;
                 }
@@ -158,17 +158,18 @@ public class BEQuartzBowl : BlockEntityLiquidContainer
                     ICoreAPI api = this.Api;
                     if ((api != null ? (api.Side == EnumAppSide.Server ? 1 : 0) : 0) != 0)
                     {
-                        //Api.Logger.Event("d");
+                        Api.Logger.Event("d");
                         quartzBowlRecipe.TryCraftNow(this.Api, 0.0, inputSlots);
                         this.MarkDirty(true);
                         this.Api.World.BlockAccessor.MarkBlockEntityDirty(this.Pos);
                     }
                 }
-                //Api.Logger.Event("e");
+                Api.Logger.Event("e");
                 this.invDialog?.UpdateContents();
                 ICoreAPI api1 = this.Api;
                 if ((api1 != null ? (api1.Side == EnumAppSide.Client ? 1 : 0) : 0) != 0)
                 {
+                    Api.Logger.Event("f");
                     this.currentMesh = (MeshData) null;
                     this.MarkDirty(true);
                 }

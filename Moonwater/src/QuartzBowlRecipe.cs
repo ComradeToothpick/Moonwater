@@ -112,13 +112,13 @@ public class QuartzBowlRecipe :
         ItemSlot inputSlot2 = inputSlots[1];
         if (this.ShouldBeInLiquidSlot(itemStack1))
         {
-            inputSlot1.Itemstack = itemStack2;
-            inputSlot2.Itemstack = itemStack1;
+            inputSlot1.Itemstack = itemStack1;
+            inputSlot2.Itemstack = itemStack2;
         }
         else
         {
-            inputSlot2.Itemstack = itemStack2;
             inputSlot1.Itemstack = itemStack1;
+            inputSlot2.Itemstack = itemStack2;
         }
         inputSlot1.MarkDirty();
         inputSlot2.MarkDirty();
