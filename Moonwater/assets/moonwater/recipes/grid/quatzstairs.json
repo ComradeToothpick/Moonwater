@@ -1,0 +1,10 @@
+{
+  "code": "quartzstairs",
+  ingredientPattern: "Q__,QQ_,QQQ",
+  ingredients: {
+    "Q": { type: "block", code: "game:quartz-plain" }
+  },
+  width: 3,
+  height: 3,
+  output: { type: "block", code: "game:quartzstairs-up-north-free", quantity: 8  }
+}

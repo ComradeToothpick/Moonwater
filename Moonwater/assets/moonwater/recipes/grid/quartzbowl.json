@@ -4,8 +4,8 @@
     "B": { type: "item", code: "game:bone", "quantity": 2 },
     "Q": { type: "item", code: "game:clearquartz", "quantity": 3 }
   },
-  name: "moonwell",
+  name: "quartzbowl",
   width: 3,
   height: 2,
-  output: { type: "block", code: "moonwell-empty" }
+  output: { type: "block", code: "quartzbowl" }
 }

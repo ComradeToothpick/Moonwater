@@ -1,0 +1,10 @@
+[
+  {
+    "code": "quartzpillar",
+    "ingredients": [
+      {"type": "item", "code": "moonwaterportion", "litres": 1},
+      {"type":  "block", "code": "game:quartz-plain", "quantity": 1 }
+    ],
+    "output": {"type": "block", "code": "game:quartzpillar-ud" }
+  }
+]

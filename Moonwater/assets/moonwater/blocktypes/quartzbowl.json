@@ -1,48 +1,71 @@
 {
-  code: "quartzbowl",
-  class: "BlockQuartzBowl",
-  entityClass: "BEQuartzBowl",
-  behaviors: [
-    {name: "Lockable"},
-    {name: "UnstableFalling"}
+  "code": "quartzbowl",
+  "class": "BlockQuartzBowl",
+  "entityClass": "BEQuartzBowl",
+  "behaviors": [
+    {"name": "Lockable"},
+    {"name": "UnstableFalling"}
   ],
-  shape: { base: "moonwater:shapes/block/moonbowl" },
+  "shape": { "base": "moonwater:shapes/block/moonbowl" },
   "drawtype": "json",
-  creativeinventory: { "general": ["*"], "decorative": ["*"], "moonwater": ["*"] },
-  blockmaterial: "Stone",
-  replaceable: 900,
-  resistance: 1.5,
-  maxStackSize: 1,
-  lightAbsorption: 1,
+  "creativeinventory": { "general": ["*"], "decorative": ["*"], "moonwater": ["*"] },
+  "blockmaterial": "Stone",
+  "replaceable": 900,
+  "resistance": 1.5,
+  "maxStackSize": 1,
+  "lightAbsorption": 1,
   "textures": {
     "quartz": { "base":  "game:block/stone/quartz/full/plain1"},
     "bonesrotten": { "base": "game:block/creature/bonesrotten"}
   },
-  attributes: {
-    reinforcable: true,
-    partialAttachable: true,
-    liquidContainerProps: {
-      capacityLitres: 1,
-      transferSizeLitres: 0.1,
-      emptyShapeLoc: "moonwater:shapes/block/moonbowl",
-      opaqueContentShapeLoc: "game:shapes/block/wood/bucket/contents",
-      liquidContentShapeLoc: "game:shapes/block/wood/bucket/liquidcontents",
-      liquidMaxYTranslate: 0.4375
-    },
-    openSound: { path: "game:block/vesselopen", pitch: { avg: 1.0, var: 0.25 } },
-    closeSound: { path: "game:block/vesselclose", pitch: { avg: 1.0, var: 0.25 } }
+  "attributes": {
+    "handbook": {
+      "groupBy": [
+        "quartzbowl"
+      ],
+      "extraSections": [
+        {
+          "title": "moonwater:block-handbooktitle-quartzbowl",
+          "text": "moonwater:block-handbooktext-quartzbowl"
+        }
+      ],
+      "reinforcable": true,
+      "partialAttachable": true,
+      "liquidContainerProps": {
+        "capacityLitres": 1,
+        "transferSizeLitres": 0.1,
+        "emptyShapeLoc": "moonwater:shapes/block/moonbowl",
+        "opaqueContentShapeLoc": "game:shapes/block/wood/bucket/contents",
+        "liquidContentShapeLoc": "game:shapes/block/wood/bucket/liquidcontents",
+        "liquidMaxYTranslate": 0.4375
+      },
+      "openSound": {
+        "path": "game:block/vesselopen",
+        "pitch": {
+          "avg": 1.0,
+          "var": 0.25
+        }
+      },
+      "closeSound": {
+        "path": "game:block/vesselclose",
+        "pitch": {
+          "avg": 1.0,
+          "var": 0.25
+        }
+      }
+    }
   },
-  sideao: {
-    all: false
+  "sideao": {
+    "all": false
   },
-  sidesolid: {
-    all: false
+  "sidesolid": {
+    "all": false
   },
-  emitsideao: {
-    all: false
+  "emitsideao": {
+    "all": false
   },
-  sideopaque: {
-    all: false
+  "sideopaque": {
+    "all": false
   },
   collisionbox: {
     x1: 0.25, y1: 0, z1: 0.25,
