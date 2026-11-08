@@ -12,7 +12,7 @@ namespace Moonwater.blockentity;
 
 public class BEQuartzBowl : BlockEntityLiquidContainer
 {
-    private GuiDialogQuartzBowl invDialog;//Need to make custom GUI for this
+    protected GuiDialogQuartzBowl invDialog;//Need to make custom GUI for this
     private long moonPhaseListenerId;
     private MeshData currentMesh;
     private BlockQuartzBowl ownBlock;
@@ -367,12 +367,12 @@ public class BEQuartzBowl : BlockEntityLiquidContainer
         this.toggleInventoryDialogClient(byPlayer);
     }
 
-    protected void toggleInventoryDialogClient(IPlayer byPlayer)//TODO:Redo GUI for Quartz Bowl
+    protected virtual void toggleInventoryDialogClient(IPlayer byPlayer)//TODO:Redo GUI for Quartz Bowl
     {
         if (this.invDialog == null)
         {
             ICoreClientAPI capi = this.Api as ICoreClientAPI;
-            this.invDialog = new GuiDialogQuartzBowl(Lang.Get("Barrel"), this.Inventory, this.Pos, this.Api as ICoreClientAPI);
+            this.invDialog = new GuiDialogQuartzBowl(Lang.Get("Quartz Bowl"), this.Inventory, this.Pos, this.Api as ICoreClientAPI);
             this.invDialog.OnClosed += (Action) (() =>
             {
                 this.invDialog = (GuiDialogQuartzBowl) null;
@@ -452,7 +452,6 @@ public class BEQuartzBowl : BlockEntityLiquidContainer
     public override void FromTreeAttributes(ITreeAttribute tree, IWorldAccessor worldForResolving)
     {
         base.FromTreeAttributes(tree, worldForResolving);
-        this.Sealed = tree.GetBool("sealed");
         ICoreAPI api = this.Api;
         if ((api != null ? (api.Side == EnumAppSide.Client ? 1 : 0) : 0) != 0)
         {
@@ -460,7 +459,6 @@ public class BEQuartzBowl : BlockEntityLiquidContainer
             this.MarkDirty(true);
             this.invDialog?.UpdateContents();
         }
-        this.SealedSinceTotalHours = tree.GetDouble("sealedSinceTotalHours");
         if (this.Api == null)
             return;
         this.FindMatchingRecipe();
@@ -469,8 +467,6 @@ public class BEQuartzBowl : BlockEntityLiquidContainer
     public override void ToTreeAttributes(ITreeAttribute tree)
     {
         base.ToTreeAttributes(tree);
-        tree.SetBool("sealed", this.Sealed);
-        tree.SetDouble("sealedSinceTotalHours", this.SealedSinceTotalHours);
     }
 
     public override void OnBlockUnloaded()

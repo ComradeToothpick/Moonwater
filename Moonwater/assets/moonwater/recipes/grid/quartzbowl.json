@@ -1,0 +1,11 @@
+{
+  ingredientPattern: "___,B_B,_Q_",
+  ingredients: {
+    "B": { type: "item", code: "game:bone", "quantity": 2 },
+    "Q": { type: "item", code: "game:clearquartz", "quantity": 3 }
+  },
+  name: "moonwell",
+  width: 3,
+  height: 2,
+  output: { type: "block", code: "moonwell-empty" }
+}
