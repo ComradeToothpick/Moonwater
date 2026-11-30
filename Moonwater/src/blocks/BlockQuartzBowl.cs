@@ -198,4 +198,26 @@ public class BlockQuartzBowl : BlockLiquidContainerTopOpened
     public override void TryFillFromBlock(EntityItem byEntityItem, BlockPos pos)
     {
     }
+
+    public override ItemStack OnPickBlock(IWorldAccessor world, BlockPos pos)
+    {
+        EnumHandling enumHandling1 = EnumHandling.PassThrough;
+        ItemStack itemStack1 = null;
+        foreach (BlockBehavior blockBehavior in BlockBehaviors)
+        {
+            EnumHandling enumHandling2 = EnumHandling.PassThrough;
+            IWorldAccessor world1 = world;
+            BlockPos pos1 = pos;
+            ref EnumHandling local = ref enumHandling2;
+            ItemStack itemStack2 = blockBehavior.OnPickBlock(world1, pos1, ref local);
+            if (enumHandling2 != EnumHandling.PassThrough)
+            {
+                itemStack1 = itemStack2;
+                enumHandling1 = enumHandling2;
+            }
+            if (enumHandling1 == EnumHandling.PreventSubsequent)
+                return itemStack1;
+        }
+        return enumHandling1 == EnumHandling.PreventDefault ? itemStack1 : new ItemStack(this);
+    }
 }
