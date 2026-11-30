@@ -1,6 +1,4 @@
 ﻿using System.Collections.Generic;
-using Moonwater.blockentity;
-using Moonwater.blocks;
 using Vintagestory.API.Client;
 using Vintagestory.API.Server;
 using Vintagestory.API.Config;
@@ -10,7 +8,7 @@ using System;
 
 namespace Moonwater;
 
-public class MoonwaterModSystem : ModSystem
+public class MoonwaterRecipeModSystem : ModSystem
 {
     // Called on server and client
     // Useful for registering block/entity classes on both sides
@@ -20,18 +18,13 @@ public class MoonwaterModSystem : ModSystem
     
     public override void Start(ICoreAPI api)
     {
-        Mod.Logger.Notification("Hello from template mod: " + api.Side);
-        api.RegisterBlockClass("BlockQuartzBowl", typeof(BlockQuartzBowl));
-        api.RegisterBlockEntityClass("BEQuartzBowl", typeof(BEQuartzBowl));
         this.QuartzBowlRecipes = api.RegisterRecipeRegistry<RecipeRegistryGeneric<QuartzBowlRecipe>>("quartzbowlrecipes").Recipes;
-        api.RegisterBlockEntityClass("BEMoonwell", typeof(BEMoonwell));
-        api.RegisterBlockClass("BlockMoonwell", typeof(BlockMoonwell));
     }
     
     public override void StartPre(ICoreAPI api)
     {
         this.api = api;
-        MoonwaterModSystem.canRegister = true;
+        MoonwaterRecipeModSystem.canRegister = true;
     }
 
     public List<QuartzBowlRecipe> GetQuartzBowlRecipes()
@@ -74,7 +67,7 @@ public class MoonwaterModSystem : ModSystem
     
     public void RegisterQuartzBowlRecipe(QuartzBowlRecipe recipe)
     {
-        if (!MoonwaterModSystem.canRegister)
+        if (!MoonwaterRecipeModSystem.canRegister)
             throw new InvalidOperationException("Coding error: Can no long register quartz bowl recipes. Register them during AssetsLoad/AssetsFinalize and with ExecuteOrder < 99999");
         if (recipe.Code == null)
             throw new ArgumentException("Quartz Bowl recipes must have a non-null code! (choose freely)");

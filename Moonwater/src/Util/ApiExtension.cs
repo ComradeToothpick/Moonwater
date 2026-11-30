@@ -8,6 +8,6 @@ public static class ApiAdditions
 {
     public static List<QuartzBowlRecipe> GetQuartzBowlRecipes(this ICoreAPI api)
     {
-        return api.ModLoader.GetModSystem<MoonwaterModSystem>().QuartzBowlRecipes;
+        return api.ModLoader.GetModSystem<MoonwaterRecipeModSystem>().QuartzBowlRecipes;
     }
 }
